@@ -34,10 +34,10 @@
                 <tr>
 
                         <td>{{$item->created_at->format('j-M-Y')}}</td>
-                        <td><a href="{{route("order#orderDetails",$item->order_code)}}">{{$item->order_code}}</a></td>
+                        <td><a href="{{route("order#orderDetails",$item->order_code)}}" class="orderCODE">{{$item->order_code}}</a></td>
                         <td>{{$item->user_name}}</td>
                         <td>
-                           <select name="status" id="" class="form-select">
+                           <select name="status" id="" class="form-select selectStatus">
                             <option value="0" {{ $item->status == 0 ? 'selected' : '' }}>Pending </option>
                             <option value="1" {{ $item->status == 1 ? 'selected' : '' }}>Confirmed</option>
                             <option value="2" {{ $item->status == 2 ? 'selected' : '' }}>Rejected</option>
@@ -63,6 +63,39 @@
         </div>
     </div>
 </div>
+
+@endsection
+
+@section('content1')
+
+<script>
+$(document).ready(function(){
+    $(".selectStatus").change(function(){
+        var orderCODE = $(this).parents("tr").find(".orderCODE").text();
+
+        var status = $(this).val();
+
+        $.ajax({
+            type : 'get',
+            url : '/admin/order/orderStatus',
+            data : {
+                'orderCode' : orderCODE,
+                'status' : status,
+            },
+
+            dataType : 'json',
+            success : function(res){
+             res.status == 'success'? location.reload() : "";
+            }
+
+        }
+        )
+
+
+    })
+})
+
+</script>
 
 
 @endsection

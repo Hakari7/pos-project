@@ -39,6 +39,9 @@ Route::group(['prefix' =>'admin','middleware' =>'adminMiddleware'],function(){
     Route::prefix('order')->group(function(){
         Route::get('orderList',[AdminOrderController::class,'orderList'])->name('order#orderList');
         Route::get('orderDetails/{order_code}',[AdminOrderController::class,'orderDetails'])->name('order#orderDetails');
+        Route::get('orderConfirm',[AdminOrderController::class,'orderConfirm'])->name('order#orderConfirm');
+        Route::get('orderReject',[AdminOrderController::class,'orderReject'])->name('order#orderReject');
+        Route::get('orderStatus',[AdminOrderController::class,'orderStatus'])->name('order#orderStatus');
     });
 
     Route::group(['middleware' => 'superadminMiddleware'],function(){
@@ -54,7 +57,6 @@ Route::group(['prefix' =>'admin','middleware' =>'adminMiddleware'],function(){
             Route::get('admin/deleteList/{id}',[AdminController::class,'adminDeleteList'])->name('account#adminDeleteList');
 
             Route::get('user/list',[AdminController::class,'userList'])->name('account#userList');
-
         });
     });
 
