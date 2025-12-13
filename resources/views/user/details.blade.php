@@ -52,6 +52,7 @@
                                 <input type="text" name="qty"
                                     class="form-control form-control-sm text-center border-0" value="1">
                                 <div class="input-group-btn">
+
                                     <button type="button"
                                         class="btn btn-sm btn-plus rounded-circle bg-light border">
                                         <i class="fa fa-plus"></i>

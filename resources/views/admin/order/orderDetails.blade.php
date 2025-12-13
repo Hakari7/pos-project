@@ -101,8 +101,13 @@
                                 <img src="{{asset('productImage/'. $pItem->image)}}" class=" w-50 img-thumbnail">
                             </td>
                             <td>{{$pItem->name}}</td>
-                            <td>{{$pItem->count}}</td>
-                            <td>{{$pItem->stock}}</td>
+
+                                @if ($pItem->count > $pItem->stock)
+                                   <td class="text-danger">{{$pItem->count}}</td>
+                                @else
+                                <td class="count">{{$pItem->count}}</td>
+                            @endif
+                            <td class="stock">{{$pItem->stock}}</td>
                             <td>{{$pItem->price}}mmk</td>
                             <td>{{$pItem->total_price}} mmk</td>
                         </tr>
@@ -117,15 +122,64 @@
         </div>
         <div class="card-footer d-flex justify-content-end">
             <div class="">
-                <input type="button" id="btn-order-confirm" class="btn btn-success rounded shadow-sm"
+            @if ($pItem->count > $pItem->stock || $pItem->status == '1')
+                <input type="button" id="btn-order-confirm" class="btn btn-success rounded shadow-sm invisible"
                     value="Confirm">
+            @else
+            <input type="button" id="btn-order-confirm" class="btn btn-success rounded shadow-sm"
+            value="Confirm">
+            @endif
 
-                <input type="button" id="btn-order-reject" class="btn btn-danger rounded shadow-sm"
+                    <input type="button" id="btn-order-reject" class="btn btn-danger rounded shadow-sm"
                     value="Reject">
+
+
             </div>
         </div>
     </div>
 
 </div>
 <!-- /.container-fluid -->
+@endsection
+
+@section('content1')
+<script>
+    $(document).ready(function(){
+        $("#btn-order-reject").click(function(){
+            let orderCode = $("#orderCode").text();
+
+            $.ajax({
+                type: 'get',
+                url : '/admin/order/orderReject',
+                data : {
+                    orderCode : orderCode
+                } ,
+                dataType: 'json',
+                success: function(res){
+                    res.status == "success" ? location.href='/admin/order/orderList' : "";
+                }
+            })
+        })
+
+        $("#btn-order-confirm").click(function(){
+            let orderCode = $("#orderCode").text();
+            let pId = $(".productId").val();
+
+            $.ajax({
+                type: 'get',
+                url : '/admin/order/orderConfirm',
+                data : {
+                    'orderCode' : orderCode,
+                    'pId' : pId
+                } ,
+                dataType: 'json',
+                success: function(res){
+                    res.status == "success" ? location.href='/admin/order/orderList' : "";
+                }
+            })
+        })
+
+    })
+</script>
+
 @endsection

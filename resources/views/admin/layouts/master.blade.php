@@ -202,6 +202,8 @@
                     }
                 </script>
 
+                @yield('content1')
+
 
 
 </body>
